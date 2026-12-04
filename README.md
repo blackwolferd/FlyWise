@@ -13,6 +13,9 @@ Team: Syed Azeem Sadiq · Syed Omer Ali · Mohammed Rafan Ahamed Khan · Guide: 
 | [Individual – Mohammed Rafan Ahamed Khan](docs/FlyWise%20Report%20-%20Individual%20-%20Mohammed%20Rafan%20Ahamed%20Khan.docx) | Individual copy of the report |
 | [Presentation](docs/FlyWise%20Presentation.pptx) | Review presentation (PPT) |
 
+Project folder (Google Drive): https://drive.google.com/drive/folders/1zkp_kyY6y0-UaTfvoctZrBPEVaFp8FLY  
+The QR code on the last page of the report ([image](docs/FlyWise%20QR%20-%20Drive.png)) opens this folder.
+
 ## Run it (Windows)
 
 1. Install **Python 3.9+** from https://www.python.org/downloads/ and tick **"Add Python to PATH"** during setup.
