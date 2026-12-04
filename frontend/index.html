@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FlyWise</title>
+<meta name="theme-color" content="#F8FAFD">
+<link rel="icon" href="/static/img/icon.png">
+<link rel="stylesheet" href="/static/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/leaflet/leaflet.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></symbol>
+ <symbol id="i-tower" viewBox="0 0 24 24"><path d="M9 2h6v2h-1v2h3l1 4h-1.5l-.5 12H8L7.5 10H6l1-4h3V4H9V2zm.5 8 .4 10h4.2l.4-10h-5zm-.9-2h6.8l-.25-1H8.85l-.25 1z"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+ <symbol id="i-swap" viewBox="0 0 24 24"><path d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></symbol>
+ <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></symbol>
+</svg>
+
+<div id="splash" aria-hidden="true"><img src="/static/img/logo_white.png" alt=""><p>Flight &amp; Airport Intelligence</p></div>
+
+<header class="appbar">
+  <div class="wrap">
+    <img class="brandlogo" src="/static/img/logo.png" alt="FlyWise">
+    <div class="ttl"><small>AI-Powered Flight &amp; Airport Discovery and Tracking System</small></div>
+    <span class="chip-proto" id="netchip">Prototype</span>
+  </div>
+  <div class="wrap">
+    <nav class="ptabs" role="tablist">
+      <button role="tab" data-tab="search" aria-selected="true"><svg><use href="#i-search"/></svg>Search flights</button>
+      <button role="tab" data-tab="map" aria-selected="false"><svg><use href="#i-globe"/></svg>Live map</button>
+      <button role="tab" data-tab="airports" aria-selected="false"><svg><use href="#i-tower"/></svg>Airports</button>
+    </nav>
+  </div>
+</header>
+<nav class="bnav" aria-label="Sections">
+  <button data-tab="search" aria-selected="true"><span class="ic"><svg><use href="#i-search"/></svg></span>Search</button>
+  <button data-tab="map" aria-selected="false"><span class="ic"><svg><use href="#i-globe"/></svg></span>Live map</button>
+  <button data-tab="airports" aria-selected="false"><span class="ic"><svg><use href="#i-tower"/></svg></span>Airports</button>
+</nav>
+
+<main class="wrap">
+  <!-- ============ SEARCH ============ -->
+  <section id="v-search">
+    <form class="searchcard sc2" id="sform">
+      <div class="field f-from"><label for="from">From</label><select id="from"></select></div>
+      <button type="button" class="icon-btn f-swap" id="swap" aria-label="Swap origin and destination"><svg><use href="#i-swap"/></svg></button>
+      <div class="field f-to"><label for="to">To</label><select id="to"></select></div>
+      <div class="field f-date"><label for="date">Date</label><input type="date" id="date"></div>
+      <div class="field f-cabin"><label for="cabin">Cabin</label><select id="cabin">
+        <option value="economy">Economy</option><option value="premium">Premium Economy</option><option value="business">Business</option><option value="first">First</option></select></div>
+      <div class="field f-pax"><label for="pax">Travellers</label><select id="pax"></select></div>
+      <button class="btn filled go" type="submit"><svg width="18" height="18" style="fill:currentColor"><use href="#i-search"/></svg>Search</button>
+    </form>
+
+    <div class="sgrid">
+      <aside class="fpanel" id="fpanel" aria-label="Filters">
+        <div class="fhead"><b>Filters</b><button class="linkbtn" id="freset" type="button">Reset all</button><button class="x fclose" id="fclose" aria-label="Close filters" type="button"><svg><use href="#i-close"/></svg></button></div>
+        <div class="fsec">
+          <label class="flab" for="sort">Sort by</label>
+          <select id="sort" class="fsel">
+            <option value="best">Best match</option><option value="cheap">Cheapest</option><option value="fast">Fastest</option>
+            <option value="early">Earliest departure</option><option value="late">Latest departure</option><option value="risk">Lowest delay risk</option></select>
+        </div>
+        <div class="fsec" id="prisec">
+          <div class="flab">Best match priorities</div>
+          <label class="pri">Price <input type="range" id="w-price" min="0" max="5" value="3"><output>3</output></label>
+          <label class="pri">Duration <input type="range" id="w-dur" min="0" max="5" value="2"><output>2</output></label>
+          <label class="pri">Delay risk <input type="range" id="w-risk" min="0" max="5" value="3"><output>3</output></label>
+          <label class="pri">Fewer stops <input type="range" id="w-stops" min="0" max="5" value="2"><output>2</output></label>
+        </div>
+        <div class="fsec">
+          <div class="flab">Price per traveller <span class="fval" id="pricelab"></span></div>
+          <div class="dual"><div class="track"><i id="prifill"></i></div>
+            <input type="range" id="pmin" aria-label="Minimum price"><input type="range" id="pmax" aria-label="Maximum price"></div>
+          <div class="pinputs"><label>Min ₹<input type="number" id="pminn" inputmode="numeric"></label><label>Max ₹<input type="number" id="pmaxn" inputmode="numeric"></label></div>
+        </div>
+        <div class="fsec"><div class="flab">Stops</div>
+          <div class="segs" id="stops"><button type="button" data-v="any" aria-pressed="true">Any</button><button type="button" data-v="0" aria-pressed="false">Non-stop</button><button type="button" data-v="1" aria-pressed="false">1 stop</button></div></div>
+        <div class="fsec"><div class="flab">Departure time</div>
+          <div class="tgrid" id="dtime">
+            <button type="button" data-v="0" aria-pressed="false"><b>Early</b><span>00–06</span></button>
+            <button type="button" data-v="1" aria-pressed="false"><b>Morning</b><span>06–12</span></button>
+            <button type="button" data-v="2" aria-pressed="false"><b>Afternoon</b><span>12–18</span></button>
+            <button type="button" data-v="3" aria-pressed="false"><b>Evening</b><span>18–24</span></button></div></div>
+        <div class="fsec"><div class="flab">Max journey time <span class="fval" id="durlab"></span></div><input type="range" id="maxdur" class="fr"></div>
+        <div class="fsec"><div class="flab">Max delay risk <span class="fval" id="risklab"></span></div><input type="range" id="maxrisk" class="fr" min="5" max="100" step="5" value="100"></div>
+        <div class="fsec"><div class="flab">Airlines <button class="linkbtn" id="alall" type="button">All</button><button class="linkbtn" id="alnone" type="button">None</button></div>
+          <div id="allist"></div></div>
+        <button class="btn filled fdone" id="fdone" type="button">Show flights</button>
+      </aside>
+
+      <div class="rescol">
+        <div class="reshead"><div><h2 id="restitle">Flights</h2><div class="label" id="rescount"></div></div>
+          <button class="btn tonal fbtn" id="fopen" type="button"><svg width="18" height="18" style="fill:currentColor"><use href="#i-tune"/></svg>Filters<span class="fcount" id="fcount" hidden></span></button></div>
+        <div id="results" aria-live="polite"></div>
+      </div>
+      <aside class="pane" id="detail" aria-live="polite"></aside>
+    </div>
+
+    <section class="card modelcard" id="modelcard"></section>
+  </section>
+
+  <!-- ============ LIVE MAP ============ -->
+  <section id="v-map" hidden>
+    <div class="reshead"><h2>Live flights</h2><span class="label" id="clock"></span></div>
+    <div class="mapwrap">
+      <div class="map" id="map">
+        <div id="lmap" role="application" aria-label="World map with airports and live flights"></div>
+        <div class="mapchips"><button class="mchip" data-view="india" aria-pressed="true">India</button><button class="mchip" data-view="asia">Asia &amp; Gulf</button><button class="mchip" data-view="world">World</button></div>
+        <div class="livepill wait" id="livepill"><i></i><span>Connecting to live ADS-B…</span></div>
+      </div>
+      <div class="side">
+        <div class="card"><div class="label" id="airlab">Airborne now</div>
+          <div class="tsearch"><input id="tq" placeholder="Find flight, airline or airport" aria-label="Find a flight"></div>
+          <div class="tlist" id="tlist"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AIRPORTS ============ -->
+  <section id="v-airports" hidden>
+    <div class="reshead"><div><h2>Airports</h2><div class="label" id="apsub">Live delay status · tap an airport to see why</div></div></div>
+    <div class="apwrap">
+      <div class="aplist">
+        <div class="filters">
+          <div class="field" style="width:100%"><label for="apq">Find an airport</label><input id="apq" placeholder="City, name, IATA or ICAO"></div>
+          <button class="mchip" data-reg="all" aria-pressed="true">All</button><button class="mchip" data-reg="in" aria-pressed="false">India</button><button class="mchip" data-reg="intl" aria-pressed="false">International</button><button class="mchip" data-reg="delayed" aria-pressed="false">Delayed now</button>
+        </div>
+        <div class="apgrid2" id="apgrid"></div>
+      </div>
+      <div class="apdetail2" id="apdetail"></div>
+    </div>
+  </section>
+
+  <p class="foot" id="foot">FlyWise prototype · Mini Project II, B.E. V Sem CSE (AI&amp;ML), Methodist College of Engineering &amp; Technology. Live map: real aircraft from public ADS-B networks (OpenSky Network, adsb.lol, airplanes.live, adsb.fi). Airport weather: Open-Meteo (live). Flight schedules and fares are sample data. Delay model: scikit-learn, trained on synthetic records until the real dataset is added.</p>
+</main>
+<div class="fsheet" id="fsheet" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
