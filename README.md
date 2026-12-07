@@ -31,7 +31,18 @@ The QR code on the last page of the report ([image](docs/FlyWise%20QR%20-%20Driv
 5. Later runs start in a few seconds.
 6. To stop the app, press **Ctrl+C** in the cmd window.
 
-On macOS or Linux, run `./run.sh` or `python3 run.py`.
+### Run it on macOS / Linux
+
+1. Install **Python 3.9+** from https://www.python.org/downloads/ (on a Mac, use the macOS installer).
+2. Click the green **Code** button on this page and choose **Download ZIP**, then unzip it. Or run `git clone https://github.com/blackwolferd/FlyWise.git`.
+3. Open **Terminal** in the folder (`cd ~/Downloads/FlyWise-main`) and type:
+
+   ```
+   python3 run.py
+   ```
+
+4. The first run installs the packages (1–3 minutes, needs internet). After that, your browser opens **http://127.0.0.1:8000** automatically.
+5. To stop the app, press **Ctrl+C** in Terminal.
 
 ## What's inside
 
